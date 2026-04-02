@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Inc - Mail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar { background-color: #0F172B; }
+        .sidebar-item { color: #8B9DB8; }
+        .sidebar-item.active { background-color: #51A2FF; color: white; }
+        .sidebar-item:hover:not(.active) { background-color: rgba(81, 162, 255, 0.1); color: #51A2FF; }
+        .mail-section { max-width: 1200px; }
+        .tabs-container { display: flex; gap: 8px; margin-bottom: 24px; }
+        .tab { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #6b7280; background: white; border: 1px solid #e5e7eb; cursor: pointer; }
+        .tab.active { background: #0F172B; color: white; border-color: #0F172B; }
+        .mail-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+        .email-card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; }
+        .email-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .email-title { font-size: 18px; font-weight: 600; color: #111827; }
+        .template-badge { background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px; }
+        .form-input { width: 100%; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #111827; }
+        .form-input:focus { outline: none; border-color: #51A2FF; ring: 2px solid rgba(81, 162, 255, 0.2); }
+        .form-textarea { width: 100%; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #111827; min-height: 200px; resize: vertical; font-family: inherit; }
+        .form-textarea:focus { outline: none; border-color: #51A2FF; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+        .btn-secondary { padding: 10px 20px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-weight: 500; color: #6b7280; background: white; cursor: pointer; }
+        .btn-secondary:hover { background: #f9fafb; }
+        .btn-primary { padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; color: white; background: #51A2FF; cursor: pointer; }
+        .btn-primary:hover { background: #3b8de6; }
+        .sidebar-panel { display: flex; flex-direction: column; gap: 24px; }
+        .panel-card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; }
+        .panel-title { font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 12px; }
+        .panel-description { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+        .variable-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+        .variable-item:hover { border-color: #51A2FF; background: #f0f9ff; }
+        .variable-code { background: #f3f4f6; padding: 4px 8px; border-radius: 4px; font-size: 13px; font-family: monospace; color: #111827; font-weight: 500; }
+        .variable-desc { font-size: 13px; color: #6b7280; }
+        .preview-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+        .preview-content { font-size: 14px; color: #374151; line-height: 1.6; }
+        .preview-content p { margin-bottom: 12px; }
+        .preview-content strong { color: #111827; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar fixed left-0 top-0 h-full flex flex-col z-40 transition-all duration-300 ease-in-out w-64">
+            <button id="sidebar-toggle" onclick="toggleSidebar()" class="absolute -right-3 top-20 w-6 h-6 rounded-full flex items-center justify-center shadow-lg transition-colors z-50 cursor-pointer" style="background-color: #51A2FF;">
+                <svg id="toggle-icon" class="w-3 h-3 text-white transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <div class="p-6 flex items-center space-x-3 overflow-hidden">
+                <div class="w-60 h-10 flex items-center justify-center sidebar-logo">
+                    <img src="/images/logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-white font-bold text-xl\'>Creator Inc</span>'">
+                </div>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-1 overflow-hidden">
+                <a href="dashboard.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span class="font-medium sidebar-text whitespace-nowrap">Dashboard</span>
+                </a>
+                
+                <a href="applications.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Applications</span>
+                </a>
+                
+                <a href="clients.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Clients</span>
+                </a>
+                
+                <a href="payments.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Payments</span>
+                </a>
+                
+                <a href="documents.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Documents</span>
+                </a>
+                
+                <a href="mail.html" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Mail</span>
+                </a>
+                
+                <a href="reports.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Reports</span>
+                </a>
+                
+                <a href="settings.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Settings</span>
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t overflow-hidden" style="border-color: rgba(255,255,255,0.1);">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(255,255,255,0.1);">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" style="color: #8B9DB8;">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="sidebar-user-info">
+                        <p class="text-sm font-medium whitespace-nowrap" style="color: #FFFFFF;">Admin User</p>
+                        <p class="text-xs whitespace-nowrap" style="color: #8B9DB8;">admin@company.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-[260px] overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between sticky top-0 z-30">
+                <h1 class="text-2xl font-bold text-gray-800">Mail</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search everywhere..." class="pl-10 pr-4 py-2 bg-gray-100 rounded-full text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <button class="relative p-2 text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Mail Content -->
+            <div class="p-8">
+                <div class="mail-section">
+                    <!-- Tabs -->
+                    <div class="tabs-container">
+                        <button class="tab active">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                            Email Templates
+                        </button>
+                        <button class="tab">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13"></path>
+                                <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                            </svg>
+                            Sent Notifications
+                        </button>
+                    </div>
+
+                    <!-- Main Layout -->
+                    <div class="mail-layout">
+                        <!-- Email Form -->
+                        <div class="email-card">
+                            <div class="email-header">
+                                <h2 class="email-title">Send Email</h2>
+                                <span class="template-badge">Application Update</span>
+                            </div>
+
+                            <form>
+                                <div class="form-group">
+                                    <label class="form-label">Enter Client Email</label>
+                                    <input type="email" class="form-input" value="abc@gmail.com" placeholder="Enter email address">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Subject Line</label>
+                                    <input type="text" class="form-input" value="Your application status has been updated to {{status}}" placeholder="Enter subject line">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Message Body</label>
+                                    <textarea class="form-textarea" placeholder="Enter your message here..."></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn-secondary">Discard</button>
+                                    <button type="submit" class="btn-primary">Send Email</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="sidebar-panel">
+                            <!-- Available Variables -->
+                            <div class="panel-card">
+                                <h3 class="panel-title">Available Variables</h3>
+                                <p class="panel-description">Click a variable to copy it to your clipboard.</p>
+                                
+                                <div class="variable-item" onclick="copyVariable('{{name}}')">
+                                    <code class="variable-code">{{name}}</code>
+                                    <span class="variable-desc">Client's full name</span>
+                                </div>
+                                
+                                <div class="variable-item" onclick="copyVariable('{{status}}')">
+                                    <code class="variable-code">{{status}}</code>
+                                    <span class="variable-desc">Current app status</span>
+                                </div>
+                                
+                                <div class="variable-item" onclick="copyVariable('{{business}}')">
+                                    <code class="variable-code">{{business}}</code>
+                                    <span class="variable-desc">Company name</span>
+                                </div>
+                                
+                                <div class="variable-item" onclick="copyVariable('{{date}}')">
+                                    <code class="variable-code">{{date}}</code>
+                                    <span class="variable-desc">Current date</span>
+                                </div>
+                            </div>
+
+                            <!-- Preview -->
+                            <div class="panel-card">
+                                <h3 class="panel-title">Preview</h3>
+                                <div class="preview-card">
+                                    <div class="preview-content">
+                                        <p><strong>Subject:</strong> Your application status has been updated to Approved</p>
+                                        <p>Hi Sarah Jenkins,</p>
+                                        <p>We wanted to let you know that your application status is now: Approved.</p>
+                                        <p>If you have any questions, please reply to this email.</p>
+                                        <p>Thanks,<br>Admin Team</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            if (sidebar.classList.contains('w-64')) {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+                document.querySelectorAll('.sidebar-text, .sidebar-user-info').forEach(el => el.style.display = 'none');
+                toggleIcon.style.transform = 'rotate(180deg)';
+                document.querySelector('main').style.marginLeft = '80px';
+            } else {
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+                document.querySelectorAll('.sidebar-text, .sidebar-user-info').forEach(el => el.style.display = 'block');
+                toggleIcon.style.transform = 'rotate(0deg)';
+                document.querySelector('main').style.marginLeft = '260px';
+            }
+        }
+
+        function copyVariable(variable) {
+            navigator.clipboard.writeText(variable).then(() => {
+                // Could show a toast notification here
+                console.log('Copied: ' + variable);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Creator Inc - Sign In | Welcome Back</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body { 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Left side background image with proper overlay - matches signup page */
+        .hero-bg-fixed {
+            background-image: url('/images/hero-bg.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            position: relative;
+            isolation: isolate;
+        }
+        
+        /* Dark overlay with gradient - matching signup page style */
+        .hero-bg-fixed::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('/images/hero-overlay.png');
+            z-index: 1;
+        }
+        
+        /* Subtle pattern overlay for texture */
+        .hero-bg-fixed::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/hero-bg.png');
+            background-repeat: repeat;
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Ensure content is above overlay */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .input-field {
+            transition: all 0.2s ease;
+        }
+        
+        .input-field:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        
+        /* Responsive adjustments for all devices */
+        @media (max-width: 1024px) {
+            .hero-bg-fixed::before {
+                background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(37, 99, 235, 0.75) 100%);
+            }
+            .hero-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto;
+            }
+            .glass-card {
+                margin: 1rem;
+                backdrop-filter: blur(10px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 1.5rem !important;
+            }
+            .social-btn {
+                padding: 0.6rem 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Fade in animation for content */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        /* Social login buttons hover effect */
+        .social-btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Divider styling */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        /* Touch-friendly button sizes for mobile */
+        @media (max-width: 640px) {
+            button, 
+            .social-btn,
+            input,
+            a {
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            input {
+                font-size: 16px !important; /* Prevents zoom on iOS */
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading spinner animation */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Better focus states for accessibility */
+        .focus-ring:focus {
+            outline: none;
+            ring: 2px solid #3b82f6;
+            ring-offset: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col lg:flex-row bg-gray-50">
+    <!-- LEFT SIDE - BACKGROUND WITH OVERLAY (fully responsive) -->
+    <div class="hero-bg-fixed w-full lg:w-1/2 min-h-[50vh] lg:min-h-screen flex items-center justify-center relative shrink-0">
+        <div class="hero-content text-center px-5 sm:px-8 md:px-12 py-8 sm:py-12 md:py-16 max-w-xl mx-auto">
+            <!-- Logo / Brand Icon - responsive sizing -->
+            <div class="w-40 sm:w-48 md:w-60 h-auto flex items-center justify-center mx-auto mb-6 sm:mb-8">
+                <img src="/images/logo.png" alt="Creator Inc" class="max-w-full h-auto">
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6 leading-tight drop-shadow-lg px-2">
+                Welcome Back
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-blue-100 mb-6 sm:mb-8 leading-relaxed drop-shadow px-2">
+                Sign in to access your creator dashboard and continue building.
+            </p>
+            
+            <!-- Feature Grid / Benefits - responsive grid -->
+            <div class="space-y-3 sm:space-y-4 text-left max-w-sm mx-auto mt-6 sm:mt-8">
+                <div class="flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-2 sm:p-3 transition hover:bg-white/20">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-white/95 font-medium text-sm sm:text-base">Manage your applications</span>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-2 sm:p-3 transition hover:bg-white/20">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-white/95 font-medium text-sm sm:text-base">Real-time analytics dashboard</span>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-2 sm:p-3 transition hover:bg-white/20">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-white/95 font-medium text-sm sm:text-base">24/7 priority support</span>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-2 sm:p-3 transition hover:bg-white/20">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="text-white/95 font-medium text-sm sm:text-base">API access & integrations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RIGHT SIDE - LOGIN FORM (fully responsive with better mobile UX) -->
+    <div class="w-full lg:w-1/2 bg-gray-50 flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-12 overflow-y-auto custom-scrollbar">
+        <div class="glass-card w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 md:p-8 transition-all duration-300 my-4 sm:my-6 md:my-8 fade-in-up">
+            <!-- Mobile Logo & heading (visible on small screens) -->
+            <div class="lg:hidden text-center mb-5 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Sign In</h2>
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">Welcome back to Creator Inc</p>
+            </div>
+
+            <!-- Welcome Message (visible on desktop) -->
+            <div class="hidden lg:block text-center mb-6 md:mb-8">
+                <h2 class="text-2xl font-bold text-gray-900">Sign In</h2>
+                <p class="text-gray-500 text-sm mt-1">Access your creator dashboard</p>
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)" class="space-y-4 sm:space-y-5">
+                <!-- Email Field -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/>
+                        </svg>
+                        <input type="email" id="loginEmail" class="input-field w-full pl-9 pr-3 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm sm:text-base transition" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <!-- Password Field with toggle -->
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="block text-sm font-semibold text-gray-700">Password</label>
+                        <a href="#" class="text-xs text-blue-600 hover:text-blue-800 font-medium transition">Forgot password?</a>
+                    </div>
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <input type="password" id="loginPassword" class="input-field w-full pl-9 pr-10 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm sm:text-base" placeholder="••••••••" required>
+                        <button type="button" onclick="toggleLoginPassword()" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me Checkbox - responsive sizing -->
+                <div class="flex items-center">
+                    <input type="checkbox" id="rememberMe" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer">
+                    <label for="rememberMe" class="ml-2 text-xs sm:text-sm text-gray-600 cursor-pointer select-none">Remember me</label>
+                </div>
+
+                <!-- Submit Button - touch friendly -->
+                <button type="submit" class="btn-primary w-full py-2.5 sm:py-3 text-white font-semibold rounded-xl shadow-lg mt-2 sm:mt-4 flex items-center justify-center gap-2 transition-all text-sm sm:text-base">
+                    Sign In
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Divider with OR - responsive spacing -->
+            <div class="divider my-5 sm:my-6">
+                <span class="text-xs text-gray-400 bg-transparent px-2">OR CONTINUE WITH</span>
+            </div>
+
+            <!-- Social Login Buttons - responsive grid with touch-friendly targets -->
+            <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                <button onclick="socialLogin('google')" class="social-btn flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 border border-gray-300 rounded-xl hover:bg-gray-50 transition text-xs sm:text-sm font-medium text-gray-700">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
+                <button onclick="socialLogin('github')" class="social-btn flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-2.5 border border-gray-300 rounded-xl hover:bg-gray-50 transition text-xs sm:text-sm font-medium text-gray-700">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.269 2.75 1.025.8-.223 1.65-.334 2.5-.334.85 0 1.7.111 2.5.334 1.91-1.294 2.75-1.025 2.75-1.025.545 1.376.201 2.393.099 2.646.64.698 1.03 1.591 1.03 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </button>
+            </div>
+
+            <!-- Sign Up Link - responsive text -->
+            <p class="text-center mt-5 sm:mt-6 text-gray-500 text-xs sm:text-sm">
+                Don't have an account? 
+                <a href="signup.html" class="text-blue-600 hover:text-blue-800 font-bold transition">Create account →</a>
+            </p>
+
+           
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility - matches signup page functionality
+        function toggleLoginPassword() {
+            const passwordInput = document.getElementById('loginPassword');
+            if (passwordInput) {
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+            }
+        }
+
+        // Handle login submission - with validation and loading state
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                alert("Please enter both email and password.");
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return;
+            }
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Store login state in localStorage for demo
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                
+                alert('🎉 Login successful! Redirecting to dashboard...');
+                window.location.href = 'dashboard.html';
+            }, 1200);
+        }
+        
+        // Social login simulation
+        function socialLogin(provider) {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`✨ Signed in with ${provider}! Redirecting...`);
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+        
+      
+            
+            // Add smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        
+        
+        // Handle responsive resize events (optional)
+        let resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                // Re-adjust any dynamic elements if needed
+                const leftPanel = document.querySelector('.hero-bg-fixed');
+                if (leftPanel && window.innerWidth < 1024) {
+                    leftPanel.style.minHeight = '50vh';
+                }
+            }, 250);
+        });
+    </script>
+</body>
+</html>

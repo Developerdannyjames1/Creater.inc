@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Inc - Your Business Starts Here</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="absolute top-0 left-0 right-0 z-50 px-6 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div class="w-60 h-16 flex items-center justify-center">
+                   <img src="/images/logo.png" alt="Creator Inc Logo">
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Product</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Solutions</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Resources</a>
+                <a href="#" class="text-white/90 hover:text-white text-sm font-medium transition">Pricing</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen hero-bg">
+        <!-- Blue Overlay -->
+        
+        
+        <!-- Optional additional overlay image -->
+        <div class="absolute inset-0" style="background-image: url('/images/hero-overlay.png'); background-size: cover; background-position: center;"></div>
+        
+        <!-- Content Container -->
+        <div class="relative z-10 max-w-7xl mx-auto px-16 pt-32 pb-20 min-h-screen flex items-center">
+            <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+                
+                <!-- Left Content -->
+                <div class="text-white space-y-6">
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                        Your Business<br>Starts Here
+                    </h1>
+                    <p class="text-lg text-white/90 max-w-lg leading-relaxed">
+                        We help you legally launch, structure, and manage your business — all in one place.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button class="px-8 py-3 bg-[#3153B5] hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-lg">
+                            Get Started
+                        </button>
+                        <button class="px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg backdrop-blur-sm transition border border-white/30">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Form Card -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="bg-white rounded-2xl p-8 w-full max-w-md form-shadow">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-6">Get Your LLC Now!</h2>
+                        
+                        <form class="space-y-4">
+                            <!-- Step 1 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-medium">1</span>
+                                    <span>Select your business type</span>
+                                </div>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 border border-gray-200 rounded-lg appearance-none bg-white text-gray-700 input-focus outline-none transition">
+                                        <option>Liability Limited LLC</option>
+                                        <option>Corporation</option>
+                                        <option>Non-Profit</option>
+                                        <option>Partnership</option>
+                                    </select>
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                                    <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-medium">2</span>
+                                    <span>Select your state</span>
+                                </div>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 border border-gray-200 rounded-lg appearance-none bg-white text-gray-700 input-focus outline-none transition">
+                                        <option>Select State</option>
+                                        <option>California</option>
+                                        <option>Texas</option>
+                                        <option>New York</option>
+                                        <option>Florida</option>
+                                        <option>Delaware</option>
+                                    </select>
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-3.5 bg-[#3153B5]hover:bg-blue-700 text-white font-medium rounded-lg transition flex items-center justify-center space-x-2 group" style="
+    background-color: #3153B5;">
+                                <span>Save & Continue</span>
+                                <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Trust Badge -->
+                        <div class="mt-4 flex items-center justify-center space-x-2 text-xs text-gray-500">
+                            <svg class="w-4 h-4 text-[#334EB1]" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>95% of our clients choose an LLC in their home state</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Logos Section - Updated with actual image -->
+        <div class="relative z-10 pt-4 mt-6">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex justify-center items-center">
+                    <img src="images/hero-bottom.png" alt="Trusted Partners - Bank of America, 1-800Accountant, QuickBooks, ADP, Forbes, Chase for Business" class="max-w-full h-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+
+
+      <!-- How it Works Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Section Heading -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#334EB1]">How <b>it Works</b></h2>
+            </div>
+            
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-16 ">
+                <button class="tab-active pb-4 text-sm font-medium transition px-2">
+                    Set Up Your Business
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Get Your EIN
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Business Account
+                </button>
+                <button class="tab-inactive pb-4 text-sm font-medium transition px-2">
+                    Track Everything
+                </button>
+            </div>
+            
+            <!-- Dashboard Image -->
+            <div class="flex justify-center mb-12">
+                <div class="relative w-full max-w-3xl">
+                    <img src="/images/center.png" alt="Creator Inc Dashboard - Business Management Interface" 
+                         class="w-full h-auto rounded-lg dashboard-shadow border border-gray-100">
+                </div>
+            </div>
+            
+            <!-- Description Text -->
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </p>
+            </div>
+            
+            <!-- CTA Button -->
+            <div class="text-center">
+                <button class="px-8 py-3 bg-[#3153B5] hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-md">
+                    Get Started
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+
+
+        <!-- What You Get Section -->
+    <section class="bg-custom-blue min-h-screen py-20 px-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[600px]">
+                
+                <!-- Left Side Content -->
+                <div class="text-white space-y-8">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6">What You Get</h2>
+                        <p class="text-white/80 text-sm leading-relaxed max-w-md">
+                            Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                        </p>
+                    </div>
+                    
+                    <!-- Clickable List Items -->
+                    <div class="space-y-4">
+                        <div class="list-item active flex items-center space-x-3 cursor-pointer group" data-index="0">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">LLC Registration</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="1">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Document Filing</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="2">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Status Tracking</span>
+                        </div>
+                        <div class="list-item flex items-center space-x-3 cursor-pointer group text-white/70" data-index="3">
+                            <span class="w-2 h-2 rounded-full bg-white/50 group-hover:bg-white transition"></span>
+                            <span class="text-sm">Secure Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side Cards Container -->
+                <div class="relative flex items-center justify-center">
+                    
+                    <!-- Cards Stack -->
+                    <div class="relative w-full max-w-md h-[400px]" id="cardsContainer">
+                        
+                        <!-- Card 1: LLC Registration -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-active" data-card="0">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">01</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#334EB1] mb-4">LLC Registration</h3>
+                            <p class="text-[#334EB1] text-sm leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 2: Document Filing -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="1" style="z-index: -1;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">02</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#334EB1] mb-4">Document Filing</h3>
+                            <p class="text-[#334EB1] text-sm leading-relaxed">
+                                Streamline your paperwork with our automated document filing system. We handle all the complex forms and submissions required for your business formation, ensuring accuracy and compliance with state regulations.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 3: Status Tracking -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="2" style="z-index: -2;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">03</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#334EB1] mb-4">Status Tracking</h3>
+                            <p class="text-[#334EB1] text-sm leading-relaxed">
+                                Stay informed with real-time status updates on your business formation. Our dashboard provides complete visibility into every step of the process, from initial filing to final approval.
+                            </p>
+                        </div>
+                        
+                        <!-- Card 4: Secure Dashboard -->
+                        <div class="card absolute inset-0 bg-white rounded-2xl p-8 card-shadow card-transition slide-enter" data-card="3" style="z-index: -3;">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <span class="text-2xl font-bold text-blue-900">04</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#334EB1] mb-4">Secure Dashboard</h3>
+                            <p class="text-[#334EB1] text-sm leading-relaxed">
+                                Access your business information anytime, anywhere through our bank-grade secure dashboard. Manage documents, track compliance deadlines, and store important files in one protected location.
+                            </p>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Dots Indicator -->
+                    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 flex flex-col space-y-3">
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer active" data-dot="0"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="1"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="2"></div>
+                        <div class="dot w-2 h-2 rounded-full bg-white/40 cursor-pointer" data-dot="3"></div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+      <!-- Pricing & Plans Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left Side Content -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-5xl font-bold text-blue-900 mb-6 leading-tight">
+                            Pricing &<br>Plans
+                        </h2>
+                        <p class="text-[#334EB1] text-base leading-relaxed max-w-md">
+                            We help you legally launch, structure, and manage your business — all in one place.
+                        </p>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-3 bg-[#334EB1] hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-md">
+                            Get Started
+                        </button>
+                        <button class="px-8 py-3 bg-white hover:bg-gray-50 text-gray-700 font-medium rounded-lg transition border border-gray-300">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side Package Card -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="package-card rounded-2xl p-6 w-full max-w-lg">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            
+                            <!-- Left: Image -->
+                            <div class="rounded-xl overflow-hidden bg-blue-900">
+                                <img src="/images/package.png" alt="Premium Package" class="w-full h-full object-cover min-h-[300px]">
+                            </div>
+                            
+                            <!-- Right: Content -->
+                            <div class="flex flex-col justify-between py-2">
+                                <div>
+                                    <span class="text-xs font-semibold text-[#334EB1] tracking-wider uppercase">Premium Package</span>
+                                    
+                                    <div class="mt-2 mb-6">
+                                        <span class="text-4xl font-bold text-blue-900">$399.99</span>
+                                    </div>
+                                    
+                                    <!-- Features List -->
+                                    <ul class="space-y-3">
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">Everything in Standard, plus</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">Clay bar paint decontamination</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">3-month paint sealant protection</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">Interior deep clean & UV protection</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">Leather/fabric conditioning</span>
+                                        </li>
+                                        <li class="flex items-start space-x-3">
+                                            <svg class="w-5 h-5 check-icon mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            <span class="text-sm text-[#334EB1]">Steam sanitization of touchpoints</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Bottom Text & Button -->
+                                <div class="mt-6 pt-4 border-t border-indigo-200">
+                                    <p class="text-xs text-[#334EB1] mb-4 leading-relaxed">
+                                        Adds lasting protection & deeper clarity — perfect for monthly needs.
+                                    </p>
+                                    <button class="w-full px-6 py-2.5 bg-white hover:bg-gray-50 text-[#334EB1] text-sm font-medium rounded-lg transition border border-gray-300 shadow-sm">
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Client Reviews Section -->
+    <section class="bg-custom-blue py-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Client Reviews</h2>
+                <p class="text-white/70 text-sm max-w-md mx-auto leading-relaxed">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </p>
+            </div>
+            
+            <!-- Testimonials Slider -->
+            <div class="slider-container relative">
+                <div class="slider-track flex items-center justify-center gap-6" id="sliderTrack">
+                    
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card side flex-shrink-0 w-full max-w-xl p-8" data-index="0">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-20 h-20 rounded-full overflow-hidden mb-4 border-4 border-blue-100">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Albert Buttler" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-[#334EB1] mb-1">Albert Buttler</h4>
+                            <p class="text-sm text-[#334EB1] mb-4">Director</p>
+                            <div class="flex gap-1 mb-4 star-rating">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-sm text-[#334EB1] leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 (Active) -->
+                    <div class="testimonial-card flex-shrink-0 w-full max-w-xl p-8" data-index="1">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-20 h-20 rounded-full overflow-hidden mb-4 border-4 border-blue-100">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Albert Buttler" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-[#334EB1] mb-1">Albert Buttler</h4>
+                            <p class="text-sm text-[#334EB1] mb-4">Director</p>
+                            <div class="flex gap-1 mb-4 star-rating">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-sm text-[#334EB1] leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card  side flex-shrink-0 w-full max-w-xl p-8" data-index="2">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-20 h-20 rounded-full overflow-hidden mb-4 border-4 border-blue-100">
+                                <img src="https://i.pravatar.cc/150?img=5" alt="Albert Buttler" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-[#334EB1] mb-1">Albert Buttler</h4>
+                            <p class="text-sm text-[#334EB1] mb-4">Director</p>
+                            <div class="flex gap-1 mb-4 star-rating">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-sm text-[#334EB1] leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card side flex-shrink-0 w-full max-w-xl p-8" data-index="3">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-20 h-20 rounded-full overflow-hidden mb-4 border-4 border-blue-100">
+                                <img src="https://i.pravatar.cc/150?img=9" alt="Albert Buttler" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-[#334EB1] mb-1">Albert Buttler</h4>
+                            <p class="text-sm text-gray-500 mb-4">Director</p>
+                            <div class="flex gap-1 mb-4 star-rating">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-sm text-[#334EB1] leading-relaxed">
+                                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Dots Indicator -->
+            <div class="flex justify-center items-center gap-3 mt-12">
+                <div class="dot" data-dot="0"></div>
+                <div class="dot active" data-dot="1"></div>
+                <div class="dot" data-dot="2"></div>
+                <div class="dot" data-dot="3"></div>
+            </div>
+            
+        </div>
+    </section>
+
+    
+  <!-- FAQ Section -->
+    <section class="max-w-3xl mx-auto py-20">
+        
+        <!-- Heading -->
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-light text-[#334EB1]">
+                Frequently <span class="font-bold">Asked</span> Questions
+            </h2>
+        </div>
+        
+        <!-- FAQ Container with Blue Border -->
+        <div class="faq-container bg-white p-6">
+            
+            <!-- FAQ Item 1 (Expanded) -->
+            <div class="faq-item py-4 px-2 m-3">
+                <button class="faq-toggle w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                    <span class="faq-question">Q. Is this platform secure & free to use?</span>
+                    <svg class="icon-plus active w-5 h-5 text-blue-600 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </button>
+                <div class="faq-answer active px-0 text-[#334EB1]">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="faq-item py-4 px-2 m-3">
+                <button class="faq-toggle w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                    <span class="faq-question">Q. Is this platform secure & free to use?</span>
+                    <svg class="icon-plus w-5 h-5 text-blue-600 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </button>
+                <div class="faq-answer px-0 text-[#334EB1]">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="faq-item py-4 px-2 m-3">
+                <button class="faq-toggle w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                    <span class="faq-question">Q. Is this platform secure & free to use?</span>
+                    <svg class="icon-plus w-5 h-5 text-blue-600 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </button>
+                <div class="faq-answer px-0 text-[#334EB1]">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="faq-item py-4 px-2 m-3">
+                <button class="faq-toggle w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                    <span class="faq-question">Q. Is this platform secure & free to use?</span>
+                    <svg class="icon-plus w-5 h-5 text-blue-600 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </button>
+                <div class="faq-answer px-0 text-[#334EB1]">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="faq-item py-4 px-2 m-3">
+                <button class="faq-toggle w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                    <span class="faq-question">Q. Is this platform secure & free to use?</span>
+                    <svg class="icon-plus w-5 h-5 text-blue-600 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </button>
+                <div class="faq-answer px-0 text-[#334EB1]">
+                    Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+                </div>
+            </div>
+            
+        </div>
+        
+    </section>
+
+
+     <!-- CTA Section -->
+    <section class="max-w-4xl mx-auto pb-20">
+        <div class="cta-container">
+            <div class="cta-bg relative py-16 px-8">
+                <!-- Blue Gradient Overlay -->
+                <div class="cta-overlay"></div>
+                
+                <!-- Content -->
+                <div class="relative z-10 text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                        Your Business Starts Here
+                    </h2>
+                    <p class="text-white/90 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                        We help you legally launch, structure, and manage your business — all in one place.
+                    </p>
+                    
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button class="px-8 py-3 bg-[#334EB1] hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-lg">
+                            Get Started
+                        </button>
+                        <button class="px-8 py-3 bg-white hover:bg-gray-50 text-blue-900 font-medium rounded-lg transition shadow-md">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+        <!-- Footer Section -->
+    <footer class="bg-footer-blue text-white py-16 px-16">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                
+                <!-- Column 1: Logo & Description -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-2">
+                        <img src="/images/logo.png" alt="Creator Inc" class="h-12 w-auto">
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed max-w-xs">
+                        Record heartfelt video and audio messages for your children and loved ones. Store them securely and ensure they're preserved for years to come.
+                    </p>
+                </div>
+                
+                <!-- Column 2: POLICIES -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">POLICIES</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">Return & Refund Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">Shipping Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">FAQs</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: HELP -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">HELP</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">Contact Us</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-white/80 hover:text-white text-sm transition">Help Center</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4: CONTACT US -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">CONTACT US</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="text-white/80">
+                            Our customer happiness is available from 09:00-17:00 GMT
+                        </p>
+                        <p class="text-white/80">
+                            <span class="text-white/60">Email:</span> hello@ABC.com
+                        </p>
+                        <p class="text-white/80">
+                            <span class="text-white/60">Phone:</span> +1 000 1234 5678
+                        </p>
+                        <p class="text-white/80">
+                            <span class="text-white/60">Address:</span> Unit 0 1-13 Lorem Street, USA, NewYork, E1 1EG
+                        </p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-sm">
+                    Designed by Digital Software Labs
+                </p>
+                <div class="text-white/60 text-sm">
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                    <span class="mx-2">|</span>
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Inc - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar { background-color: #0F172B; }
+        .sidebar-item { color: #8B9DB8; }
+        .sidebar-item.active { background-color: #51A2FF; color: white; }
+        .sidebar-item:hover:not(.active) { background-color: rgba(81, 162, 255, 0.1); color: #51A2FF; }
+        .stat-card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .chart-container { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        
+        /* MODAL STYLES - Added these */
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.hidden {
+            display: none !important;
+        }
+        .modal-overlay:not(.hidden) {
+            display: flex !important;
+        }
+        .modal-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalSlideIn 0.3s ease;
+        }
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .upload-area {
+            border: 2px dashed #E5E7EB;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .upload-area:hover {
+            border-color: #3B82F6;
+            background: #EFF6FF;
+        }
+        .status-option {
+            transition: all 0.2s;
+        }
+        .status-option:hover {
+            background: #F3F4F6;
+        }
+        .status-option.selected {
+            background: #EFF6FF;
+            border: 1px solid #3B82F6;
+        }
+        #statusDropdown {
+            animation: dropdownSlide 0.2s ease;
+        }
+        @keyframes dropdownSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #statusDropdown.hidden {
+            display: none !important;
+        }
+        .step-transition {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar fixed left-0 top-0 h-full flex flex-col z-40 transition-all duration-300 ease-in-out w-64">
+            <button id="sidebar-toggle" onclick="toggleSidebar()" class="absolute -right-3 top-20 w-6 h-6 rounded-full flex items-center justify-center shadow-lg transition-colors z-50 cursor-pointer" style="background-color: #51A2FF;">
+                <svg id="toggle-icon" class="w-3 h-3 text-white transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <div class="p-6 flex items-center space-x-3 overflow-hidden">
+                <div class="w-60 h-10 flex items-center justify-center sidebar-logo">
+                    <img src="/images/logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-white font-bold text-xl\'>Creator Inc</span>'">
+                </div>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-1 overflow-hidden">
+                <a href="dashboard.html" class="sidebar-item active  flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    <span class="font-medium sidebar-text whitespace-nowrap">Dashboard</span>
+                </a>
+                
+                <a href="applications.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Applications</span>
+                </a>
+                
+                <a href="clients.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Clients</span>
+                </a>
+                
+                <a href="payments.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Payments</span>
+                </a>
+                
+                <a href="documents.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Documents</span>
+                </a>
+                
+                <a href="mail.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Mail</span>
+                </a>
+                
+                <a href="reports.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Reports</span>
+                </a>
+                
+                <a href="settings.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer transition-colors">
+                    <svg class="icon w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="sidebar-text whitespace-nowrap">Settings</span>
+                </a>
+            </nav>
+            
+            <div class="p-4 border-t overflow-hidden" style="border-color: rgba(255,255,255,0.1);">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(255,255,255,0.1);">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" style="color: #8B9DB8;">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="sidebar-user-info">
+                        <p class="text-sm font-medium whitespace-nowrap" style="color: #FFFFFF;">Admin User</p>
+                        <p class="text-xs whitespace-nowrap" style="color: #8B9DB8;">admin@company.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="flex-1 ml-64 transition-all duration-300 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between sticky top-0 z-30">
+                <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search everywhere..." class="pl-10 pr-4 py-2 bg-gray-100 rounded-full text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <button class="relative p-2 text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-8">
+                <div class="space-y-6">
+                    <!-- DASHBOARD SECTION -->
+                <div id="section-dashboard" class="content-section active space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="stat-card p-6">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">Total Applications</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">2,405</h3>
+                                    <p class="text-green-500 text-xs mt-2">↗ +12.5% vs last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-6">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">Pending</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">145</h3>
+                                    <p class="text-red-500 text-xs mt-2">↘ -2.4% vs last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-6">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">Approved</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">1,892</h3>
+                                    <p class="text-green-500 text-xs mt-2">↗ +8.2% vs last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card p-6">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">Revenue</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">$124,500</h3>
+                                    <p class="text-green-500 text-xs mt-2">↗ +15.3% vs last month</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="chart-container lg:col-span-2 p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-semibold text-gray-800">Applications Over Time</h3>
+                                <div class="flex bg-gray-100 rounded-lg p-1">
+                                    <button class="px-3 py-1 text-sm text-gray-500">Weekly</button>
+                                    <button class="px-3 py-1 text-sm text-blue-600 bg-white rounded-md shadow-sm">Monthly</button>
+                                </div>
+                            </div>
+                            <div class="h-80"><canvas id="applicationsChart"></canvas></div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="chart-container p-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-800">User X submitted application</p>
+                                            <p class="text-xs text-gray-500 mt-1">2 mins ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                        <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-800">Payment received</p>
+                                            <p class="text-sm font-semibold text-green-600">$250.00</p>
+                                            <p class="text-xs text-gray-500 mt-1">1 hour ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                        <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-800">Application approved</p>
+                                            <p class="text-sm text-gray-600">Sarah Jenkins</p>
+                                            <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                        <div class="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-800">Documents uploaded</p>
+                                            <p class="text-sm text-gray-600">Michael Chen</p>
+                                            <p class="text-xs text-gray-500 mt-1">5 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-container p-6">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                                <div class="space-y-3">
+                                    <button onclick="openModal()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition flex items-center justify-center space-x-2">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                        <span>New App</span>
+                                    </button>
+                                    <button class="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition flex items-center justify-center space-x-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <span>View Pending</span>
+                                    </button>
+                                    <button class="w-full py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-lg transition flex items-center justify-center space-x-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                        <span>Upload Docs</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL OVERLAY - Fixed and Complete -->
+    <div id="modalOverlay" class="modal-overlay fixed inset-0 z-50 hidden items-center justify-center p-4">
+        
+        <!-- Step 1: Select Client -->
+        <div id="step1" class="modal-card w-full max-w-md p-6 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    Select Client
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-3 mb-6">
+                <label class="client-option flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition" onclick="selectClient(this)">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Alex Adam" class="w-12 h-12 rounded-full mr-4">
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">Alex Adam</p>
+                        <p class="text-sm text-gray-500">Recently Registered</p>
+                    </div>
+                    <input type="radio" name="client" value="alex" class="w-5 h-5 text-blue-600" checked>
+                </label>
+                
+                <label class="client-option flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition" onclick="selectClient(this)">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Patrick Mills" class="w-12 h-12 rounded-full mr-4">
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">Patrick Mills</p>
+                        <p class="text-sm text-gray-500">Registered 1 day ago</p>
+                    </div>
+                    <input type="radio" name="client" value="patrick" class="w-5 h-5 text-blue-600">
+                </label>
+                
+                <label class="client-option flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition" onclick="selectClient(this)">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="Ana Watson" class="w-12 h-12 rounded-full mr-4">
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-800">Ana Watson</p>
+                        <p class="text-sm text-gray-500">Recently Registered</p>
+                    </div>
+                    <input type="radio" name="client" value="ana" class="w-5 h-5 text-blue-600">
+                </label>
+            </div>
+            
+            <button onclick="nextStep(2)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition flex items-center justify-center space-x-2">
+                <span>Continue</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Step 2: Upload Documents -->
+        <div id="step2" class="modal-card w-full max-w-md p-6 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    Upload Documents
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="upload-area p-8 text-center mb-6 cursor-pointer" onclick="document.getElementById('fileInput').click()">
+                <input type="file" id="fileInput" class="hidden" multiple onchange="handleFileSelect(this)">
+                <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                </div>
+                <p class="text-blue-600 font-medium mb-1">Click to upload documents</p>
+                <p class="text-gray-400 text-sm">or drag and drop</p>
+                <p class="text-gray-400 text-xs mt-2">PDF, JPEG, PNG up to 10MB</p>
+            </div>
+            
+            <div id="fileList" class="space-y-2 mb-6 hidden">
+                <!-- Selected files will appear here -->
+            </div>
+            
+            <div class="flex gap-3">
+                <button onclick="prevStep(1)" class="flex-1 py-3 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl transition flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <button onclick="nextStep(3)" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition flex items-center justify-center space-x-2">
+                    <span>Next Step</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Update Status -->
+        <div id="step3" class="modal-card w-full max-w-md p-6 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-800">Update Status</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Status Dropdown -->
+            <div class="relative mb-4">
+                <button onclick="toggleStatusDropdown()" class="w-full p-4 border-2 border-gray-200 rounded-xl flex items-center justify-between bg-white hover:border-gray-300 transition">
+                    <div class="flex items-center">
+                        <div id="selectedStatusIcon" class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <span id="selectedStatusText" class="font-medium text-gray-800">Pending</span>
+                    </div>
+                    <svg id="dropdownArrow" class="w-5 h-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                
+                <!-- Dropdown Options -->
+                <div id="statusDropdown" class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg hidden z-10 max-h-80 overflow-y-auto">
+                    <div class="p-4 text-sm text-gray-500 text-center border-b border-gray-100 bg-gray-50">
+                        Select the current status for this application
+                    </div>
+                    
+                    <div class="p-2 space-y-1">
+                        <div onclick="selectStatus('pending', 'red', 'Pending')" class="status-option flex items-center p-3 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="flex-1 font-medium text-gray-800">Pending</span>
+                            <input type="radio" name="status" value="pending" class="w-5 h-5 text-blue-600" checked>
+                        </div>
+                        
+                        <div onclick="selectStatus('submitted', 'blue', 'Document Submitted')" class="status-option flex items-center p-3 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="flex-1 font-medium text-gray-800">Document Submitted</span>
+                            <input type="radio" name="status" value="submitted" class="w-5 h-5 text-blue-600">
+                        </div>
+                        
+                        <div onclick="selectStatus('approved', 'green', 'Document Approved')" class="status-option flex items-center p-3 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="flex-1 font-medium text-gray-800">Document Approved</span>
+                            <input type="radio" name="status" value="approved" class="w-5 h-5 text-blue-600">
+                        </div>
+                        
+                        <div onclick="selectStatus('declined', 'yellow', 'Document Declined')" class="status-option flex items-center p-3 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-10 h-10 bg-yellow-50 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="flex-1 font-medium text-gray-800">Document Declined</span>
+                            <input type="radio" name="status" value="declined" class="w-5 h-5 text-blue-600">
+                        </div>
+                        
+                        <div onclick="selectStatus('completed', 'pink', 'Email Sent / Completed')" class="status-option flex items-center p-3 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-10 h-10 bg-pink-50 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="flex-1 font-medium text-gray-800">Email Sent / Completed</span>
+                            <input type="radio" name="status" value="completed" class="w-5 h-5 text-blue-600">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex gap-3 mt-6">
+                <button onclick="prevStep(2)" class="flex-1 py-3 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl transition flex items-center justify-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <button onclick="finishFlow()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition flex items-center justify-center space-x-2">
+                    <span>Finish</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ========== SIDEBAR TOGGLE ==========
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleIcon = document.getElementById('toggle-icon');
+            const main = document.getElementById('mainContent');
+
+            if (sidebar.classList.contains('w-64')) {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+                main.classList.remove('ml-64');
+                main.classList.add('ml-20');
+                document.querySelectorAll('.sidebar-text, .sidebar-user-info')
+                    .forEach(el => el.style.display = 'none');
+                toggleIcon.style.transform = 'rotate(180deg)';
+            } else {
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+                main.classList.remove('ml-20');
+                main.classList.add('ml-64');
+                document.querySelectorAll('.sidebar-text, .sidebar-user-info')
+                    .forEach(el => el.style.display = 'block');
+                toggleIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // ========== CHART INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('applicationsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Applications',
+                        data: [65, 78, 90, 81, 96, 105],
+                        borderColor: '#51A2FF',
+                        backgroundColor: 'rgba(81, 162, 255, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+
+        // ========== MODAL FUNCTIONS ==========
+        let currentStep = 1;
+        let selectedFiles = [];
+
+        function openModal() {
+            currentStep = 1;
+            selectedFiles = [];
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            showStep(1);
+            
+            // Reset file input
+            document.getElementById('fileInput').value = '';
+            document.getElementById('fileList').innerHTML = '';
+            document.getElementById('fileList').classList.add('hidden');
+            
+            // Reset status dropdown
+            document.getElementById('statusDropdown').classList.add('hidden');
+            document.getElementById('dropdownArrow').style.transform = 'rotate(0deg)';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            // Hide all steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+        }
+
+        function showStep(step) {
+            // Hide all steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+            
+            // Show current step with animation
+            const stepEl = document.getElementById('step' + step);
+            stepEl.classList.remove('hidden');
+            stepEl.classList.add('step-transition');
+            
+            currentStep = step;
+        }
+
+        function nextStep(step) {
+            showStep(step);
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        // ========== CLIENT SELECTION ==========
+        function selectClient(element) {
+            // Remove selected style from all options
+            document.querySelectorAll('.client-option').forEach(opt => {
+                opt.classList.remove('border-blue-500', 'bg-blue-50');
+                opt.classList.add('border-gray-200');
+            });
+            
+            // Add selected style to clicked option
+            element.classList.remove('border-gray-200');
+            element.classList.add('border-blue-500', 'bg-blue-50');
+            
+            // Check the radio button
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+
+        // ========== FILE UPLOAD ==========
+        function handleFileSelect(input) {
+            const files = Array.from(input.files);
+            const fileList = document.getElementById('fileList');
+            
+            if (files.length > 0) {
+                fileList.classList.remove('hidden');
+                fileList.innerHTML = '';
+                
+                files.forEach(file => {
+                    const fileEl = document.createElement('div');
+                    fileEl.className = 'flex items-center p-3 bg-gray-50 rounded-lg';
+                    fileEl.innerHTML = `
+                        <svg class="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="flex-1 text-sm text-gray-700 truncate">${file.name}</span>
+                        <span class="text-xs text-gray-500">${(file.size / 1024).toFixed(1)} KB</span>
+                    `;
+                    fileList.appendChild(fileEl);
+                });
+            }
+        }
+
+        // ========== STATUS DROPDOWN ==========
+        function toggleStatusDropdown() {
+            const dropdown = document.getElementById('statusDropdown');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                dropdown.classList.add('hidden');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function selectStatus(value, color, text) {
+            const iconContainer = document.getElementById('selectedStatusIcon');
+            const textEl = document.getElementById('selectedStatusText');
+            const dropdown = document.getElementById('statusDropdown');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            // Update icon color
+            iconContainer.className = `w-10 h-10 bg-${color}-50 rounded-full flex items-center justify-center mr-3`;
+            iconContainer.innerHTML = getStatusIcon(color);
+            
+            // Update text
+            textEl.textContent = text;
+            
+            // Update radio buttons
+            document.querySelectorAll('input[name="status"]').forEach(radio => {
+                radio.checked = (radio.value === value);
+            });
+            
+            // Close dropdown
+            dropdown.classList.add('hidden');
+            arrow.style.transform = 'rotate(0deg)';
+        }
+
+        function getStatusIcon(color) {
+            const icons = {
+                red: `<svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                blue: `<svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                green: `<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                yellow: `<svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                pink: `<svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+            };
+            return icons[color] || icons.red;
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('statusDropdown');
+            const button = e.target.closest('button[onclick="toggleStatusDropdown()"]');
+            
+            if (!button && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+                document.getElementById('dropdownArrow').style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // ========== FINISH FLOW ==========
+        function finishFlow() {
+            // Get selected values
+            const selectedClient = document.querySelector('input[name="client"]:checked');
+            const selectedStatus = document.querySelector('input[name="status"]:checked');
+            
+            console.log('Flow completed:', {
+                client: selectedClient ? selectedClient.value : 'none',
+                status: selectedStatus ? selectedStatus.value : 'none',
+                files: selectedFiles
+            });
+            
+            // Show success message (you can replace this with a toast notification)
+            alert('Application created successfully!');
+            
+            closeModal();
+        }
+    </script>
+</body>
+</html>
+
+
+
