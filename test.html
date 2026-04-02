@@ -1,0 +1,73 @@
+<!-- How it Works Section -->
+<section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Section Heading -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-[#334EB1]">How <b>it Works</b></h2>
+        </div>
+        
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-16">
+            <button class="tab tab-active pb-4 text-sm font-medium transition px-2" data-img="/images/setup.png">
+                Set Up Your Business
+            </button>
+            <button class="tab tab-inactive pb-4 text-sm font-medium transition px-2" data-img="/images/ein.png">
+                Get Your EIN
+            </button>
+            <button class="tab tab-inactive pb-4 text-sm font-medium transition px-2" data-img="/images/account.png">
+                Business Account
+            </button>
+            <button class="tab tab-inactive pb-4 text-sm font-medium transition px-2" data-img="/images/track.png">
+                Track Everything
+            </button>
+        </div>
+        
+        <!-- Dashboard Image (Ye hi change hogi) -->
+        <div class="flex justify-center mb-12">
+            <div class="relative w-full max-w-3xl">
+                <img id="dashboardImage" src="/images/setup.png" alt="Creator Inc Dashboard" 
+                     class="w-full h-auto rounded-lg dashboard-shadow border border-gray-100">
+            </div>
+        </div>
+        
+        <!-- Description Text -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p class="text-gray-500 text-sm leading-relaxed">
+                Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry standard.
+            </p>
+        </div>
+        
+        <!-- CTA Button -->
+        <div class="text-center">
+            <button class="px-8 py-3 bg-[#3153B5] hover:bg-blue-800 text-white font-medium rounded-lg transition shadow-md">
+                Get Started
+            </button>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+    // Select all tabs and the dashboard image
+    const tabs = document.querySelectorAll('.tab');
+    const dashboardImage = document.getElementById('dashboardImage');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Remove active class from all tabs
+            tabs.forEach(t => {
+                t.classList.remove('tab-active');
+                t.classList.add('tab-inactive');
+            });
+
+            // Add active class to clicked tab
+            tab.classList.add('tab-active');
+            tab.classList.remove('tab-inactive');
+
+            // Update dashboard image to clicked tab's image
+            const newImage = tab.getAttribute('data-img');
+            dashboardImage.src = newImage;
+        });
+    });
+</script>

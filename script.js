@@ -79,24 +79,38 @@ window.addEventListener('resize', () => {
     updateSlider(currentSlide);
 });
 
-/* =======================
-   TAB SWITCHING
-======================= */
-const tabs = document.querySelectorAll('button[class*="tab-"]');
+ const tabs = document.querySelectorAll('.tab');
+    const dashboardContainer = document.getElementById('dashboardContainer');
 
-tabs.forEach(tab => {
-    tab.addEventListener('click', function () {
-        tabs.forEach(t => {
-            t.classList.remove('tab-active');
-            t.classList.add('tab-inactive');
+    function showImage(imgSrc) {
+        dashboardContainer.innerHTML = `
+            <div class="relative w-full max-w-3xl">
+                <img src="${imgSrc}" alt="Creator Inc Dashboard" 
+                     class="w-full h-auto rounded-lg dashboard-shadow border border-gray-100">
+            </div>
+        `;
+    }
+
+    // Show default image (first tab)
+    const defaultTab = document.querySelector('.tab-active');
+    showImage(defaultTab.getAttribute('data-img'));
+
+    // Add click listeners to tabs
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Switch active classes
+            tabs.forEach(t => {
+                t.classList.remove('tab-active');
+                t.classList.add('tab-inactive');
+            });
+            tab.classList.add('tab-active');
+            tab.classList.remove('tab-inactive');
+
+            // Show clicked tab's image
+            const imgSrc = tab.getAttribute('data-img');
+            showImage(imgSrc);
         });
-
-        this.classList.remove('tab-inactive');
-        this.classList.add('tab-active');
     });
-});
-
-
 /* =======================
    CARD SLIDER (SECOND)
 ======================= */
@@ -163,6 +177,9 @@ setInterval(() => {
 
 // Initialize second slider
 showCard(0);
+
+
+
 
 
     // Home page js end
